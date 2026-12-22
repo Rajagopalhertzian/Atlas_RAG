@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-12-21T17:14:40.938408+00:00Z",
+  "document_count": 9,
+  "documents": [
+    {
+      "file": "doc_000_acme_employee_handbook.md",
+      "meta_file": "doc_000_acme_employee_handbook.json",
+      "index": 0,
+      "tenant_id": "acme",
+      "source": "seed",
+      "uri": "seed://acme/employee_handbook.md",
+      "title": "Acme Employee Handbook",
+      "mime": "text/markdown",
+      "content_hash": "f8c40470184c5ef056dccfb7d97d51e431799fbaf414571101e90325c90a4899",
+      "acl_principals": [
+        "public",
+        "role:employee",
+        "role:hr"
+      ],
+      "metadata": {
+        "department": "HR",
+        "version": "2024.1"
+      },
+      "status": "indexed"
+    },
+    {
+      "file": "doc_001_engineering_standards_and_best_practices.md",
+      "meta_file": "doc_001_engineering_standards_and_best_practices.json",
+      "index": 1,
+      "tenant_id": "acme",
+      "source": "seed",
+      "uri": "seed://acme/engineering_standards.md",
+      "title": "Engineering Standards and Best Practices",
+      "mime": "text/markdown",
+      "content_hash": "c345d70c66571ca2b977df36a8fa351dcdf858e48f3c411fe8b46a9f25e3d95f",
+      "acl_principals": [
+        "public",
+        "role:engineer",
+        "role:tech-lead"
+      ],
+      "metadata": {
+        "department": "Engineering",
+        "version": "2024.2"
+      },
+      "status": "indexed"
+    },
+    {
+      "file": "doc_002_acme_information_security_policy.md",
+      "meta_file": "doc_002_acme_information_security_policy.json",
+      "index": 2,
+      "tenant_id": "acme",
+      "source": "seed",
+      "uri": "seed://acme/security_policy.md",
+      "title": "Acme Information Security Policy",
+      "mime": "text/markdown",
+      "content_hash": "b60d3bc8fa5250d4b5f1abd0c1fdfb73a91fbe83e04228921d9d9401f1601a6f",
+      "acl_principals": [
+        "role:security",
+        "role:admin",
+        "role:legal"
+      ],
+      "metadata": {
+        "department": "Security",
+        "classification": "confidential",
+        "version": "2024.1"
+      },
+      "status": "indexed"
+    },
+    {
+      "file": "doc_003_acme_platform_api_documentation.md",
+      "meta_file": "doc_003_acme_platform_api_documentation.json",
+      "index": 3,
+      "tenant_id": "acme",
+      "source": "seed",
+      "uri": "seed://acme/api_documentation.md",
+      "title": "Acme Platform API Documentation",
+      "mime": "text/markdown",
+      "content_hash": "f5581d494274fa512bdca26b2497683905f6a2c60f8cbc04be914d222e87e10e",
+      "acl_principals": [
+        "public",
+        "role:developer",
+        "role:api-user"
+      ],
+      "metadata": {
+        "department": "Engineering",
+        "version": "2024.3"
+      },
+      "status": "indexed"
+    },
+    {
+      "file": "doc_004_incident_response_runbook.md",
+      "meta_file": "doc_004_incident_response_runbook.json",
+      "index": 4,
+      "tenant_id": "acme",
+      "source": "seed",
+      "uri": "seed://acme/incident_response_runbook.md",
+      "title": "Incident Response Runbook",
+      "mime": "text/markdown",
+      "content_hash": "2f7d715cb25b13de9049c9bf3a61ad59ff055412d7cc0083ba4a98a803fd359b",
+      "acl_principals": [
+        "role:security",
+        "role:oncall",
+        "role:engineering-lead"
+      ],
+      "metadata": {
+        "department": "Security",
+        "classification": "restricted",
+        "version": "2024.1"
+      },
+      "status": "indexed"
+    },
+    {
+      "file": "doc_005_product_roadmap_q1_2024.md",
+      "meta_file": "doc_005_product_roadmap_q1_2024.json",
+      "index": 5,
+      "tenant_id": "acme",
+      "source": "seed",
+      "uri": "seed://acme/product_roadmap_q1.md",
+      "title": "Product Roadmap Q1 2024",
+      "mime": "text/markdown",
+      "content_hash": "9764ec95fe860dd6917a89de43a4d79d3d13f3e7045c5d6603ff00a7d83547eb",
+      "acl_principals": [
+        "role:product",
+        "role:engineering-lead",
+        "role:exec"
+      ],
+      "metadata": {
+        "department": "Product",
+        "classification": "confidential",
+        "quarter": "Q1-2024"
+      },
+      "status": "indexed"
+    },
+    {
+      "file": "doc_006_new_employee_onboarding_checklist.md",
+      "meta_file": "doc_006_new_employee_onboarding_checklist.json",
+      "index": 6,
+      "tenant_id": "acme",
+      "source": "seed",
+      "uri": "seed://acme/onboarding_checklist.md",
+      "title": "New Employee Onboarding Checklist",
+      "mime": "text/markdown",
+      "content_hash": "a6cb8c48e320dc1945b18c060a1719448e8e64afe28d25a1e20a3230cceb16f5",
+      "acl_principals": [
+        "public",
+        "role:employee",
+        "role:manager",
+        "role:hr"
+      ],
+      "metadata": {
+        "department": "HR",
+        "version": "2024.1"
+      },
+      "status": "indexed"
+    },
+    {
+      "file": "doc_007_aws_vpc_architecture.md",
+      "meta_file": "doc_007_aws_vpc_architecture.json",
+      "index": 7,
+      "tenant_id": "acme",
+      "source": "seed",
+      "uri": "seed://acme/vpc_architecture.md",
+      "title": "AWS VPC Architecture",
+      "mime": "text/markdown",
+      "content_hash": "8ca3b0871835659d589f41321e84dc018cbcc74d4e659dbfb34326e239304158",
+      "acl_principals": [
+        "role:platform",
+        "role:security",
+        "role:devops"
+      ],
+      "metadata": {
+        "department": "Platform",
+        "cloud": "aws",
+        "region": "us-east-1",
+        "version": "2024.1"
+      },
+      "status": "indexed"
+    },
+    {
+      "file": "doc_008_database_schema_reference.md",
+      "meta_file": "doc_008_database_schema_reference.json",
+      "index": 8,
+      "tenant_id": "acme",
+      "source": "seed",
+      "uri": "seed://acme/database_schema.md",
+      "title": "Database Schema Reference",
+      "mime": "text/markdown",
+      "content_hash": "fe3576331c20c927977c54c6387fb33316dd6c75ba7e3bfe6c6836d87483d6f5",
+      "acl_principals": [
+        "role:engineer",
+        "role:platform",
+        "role:dba"
+      ],
+      "metadata": {
+        "department": "Engineering",
+        "component": "database",
+        "version": "2024.1"
+      },
+      "status": "indexed"
+    }
+  ]
+}

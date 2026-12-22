@@ -1,0 +1,141 @@
+name: CI
+
+on:
+  push:
+    branches: [main, add-groq-provider]
+  pull_request:
+    branches: [main]
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  lint-and-types:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "uv"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Install dependencies
+        run: uv sync --dev
+
+      - name: Run ruff linter
+        run: uv run ruff check .
+
+      - name: Run mypy type checker
+        run: uv run mypy src
+
+  unit-tests:
+    runs-on: ubuntu-latest
+    needs: lint-and-types
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "uv"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Install dependencies
+        run: uv sync --dev
+
+      - name: Run unit tests
+        run: uv run pytest tests/unit tests/adversarial -v --tb=short
+
+  integration-tests:
+    runs-on: ubuntu-latest
+    needs: lint-and-types
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: atlasrag
+          POSTGRES_PASSWORD: atlasrag
+          POSTGRES_DB: atlasrag
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U atlasrag -d atlasrag"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      localstack:
+        image: localstack/localstack:latest
+        env:
+          SERVICES: sqs,s3
+          DEFAULT_REGION: us-east-1
+        ports:
+          - 4566:4566
+        options: >-
+          --health-cmd "curl -s http://localhost:4566/_localstack/health || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "uv"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Install dependencies
+        run: uv sync --dev
+
+      - name: Wait for Postgres to be ready
+        run: |
+          for i in $(seq 1 30); do
+            pg_isready -h localhost -p 5432 -U atlasrag -d atlasrag && exit 0
+            sleep 2
+          done
+          exit 1
+
+      - name: Run migrations
+        env:
+          DATABASE_URL: postgresql+psycopg://atlasrag:atlasrag@localhost:5432/atlasrag
+        run: uv run alembic upgrade head
+
+      - name: Run integration tests
+        env:
+          DATABASE_URL: postgresql+psycopg://atlasrag:atlasrag@localhost:5432/atlasrag
+          AWS_ACCESS_KEY_ID: test
+          AWS_SECRET_ACCESS_KEY: test
+          AWS_DEFAULT_REGION: us-east-1
+        run: uv run pytest tests/integration -v --tb=short
+
+  eval-smoke:
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "uv"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Install dependencies
+        run: uv sync --dev
+
+      - name: Run eval-smoke
+        run: uv run make eval-smoke

@@ -1,0 +1,19 @@
+{
+  "index": 0,
+  "tenant_id": "acme",
+  "source": "seed",
+  "uri": "seed://acme/employee_handbook.md",
+  "title": "Acme Employee Handbook",
+  "mime": "text/markdown",
+  "content_hash": "f8c40470184c5ef056dccfb7d97d51e431799fbaf414571101e90325c90a4899",
+  "acl_principals": [
+    "public",
+    "role:employee",
+    "role:hr"
+  ],
+  "metadata": {
+    "department": "HR",
+    "version": "2024.1"
+  },
+  "status": "indexed"
+}

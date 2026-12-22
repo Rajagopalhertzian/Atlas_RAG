@@ -1,0 +1,21 @@
+{
+  "index": 7,
+  "tenant_id": "acme",
+  "source": "seed",
+  "uri": "seed://acme/vpc_architecture.md",
+  "title": "AWS VPC Architecture",
+  "mime": "text/markdown",
+  "content_hash": "8ca3b0871835659d589f41321e84dc018cbcc74d4e659dbfb34326e239304158",
+  "acl_principals": [
+    "role:platform",
+    "role:security",
+    "role:devops"
+  ],
+  "metadata": {
+    "department": "Platform",
+    "cloud": "aws",
+    "region": "us-east-1",
+    "version": "2024.1"
+  },
+  "status": "indexed"
+}

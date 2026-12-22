@@ -1,0 +1,20 @@
+{
+  "index": 6,
+  "tenant_id": "acme",
+  "source": "seed",
+  "uri": "seed://acme/onboarding_checklist.md",
+  "title": "New Employee Onboarding Checklist",
+  "mime": "text/markdown",
+  "content_hash": "a6cb8c48e320dc1945b18c060a1719448e8e64afe28d25a1e20a3230cceb16f5",
+  "acl_principals": [
+    "public",
+    "role:employee",
+    "role:manager",
+    "role:hr"
+  ],
+  "metadata": {
+    "department": "HR",
+    "version": "2024.1"
+  },
+  "status": "indexed"
+}

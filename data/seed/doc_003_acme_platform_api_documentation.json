@@ -1,0 +1,19 @@
+{
+  "index": 3,
+  "tenant_id": "acme",
+  "source": "seed",
+  "uri": "seed://acme/api_documentation.md",
+  "title": "Acme Platform API Documentation",
+  "mime": "text/markdown",
+  "content_hash": "f5581d494274fa512bdca26b2497683905f6a2c60f8cbc04be914d222e87e10e",
+  "acl_principals": [
+    "public",
+    "role:developer",
+    "role:api-user"
+  ],
+  "metadata": {
+    "department": "Engineering",
+    "version": "2024.3"
+  },
+  "status": "indexed"
+}

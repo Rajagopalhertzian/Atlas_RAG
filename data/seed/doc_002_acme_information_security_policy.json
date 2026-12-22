@@ -1,0 +1,20 @@
+{
+  "index": 2,
+  "tenant_id": "acme",
+  "source": "seed",
+  "uri": "seed://acme/security_policy.md",
+  "title": "Acme Information Security Policy",
+  "mime": "text/markdown",
+  "content_hash": "b60d3bc8fa5250d4b5f1abd0c1fdfb73a91fbe83e04228921d9d9401f1601a6f",
+  "acl_principals": [
+    "role:security",
+    "role:admin",
+    "role:legal"
+  ],
+  "metadata": {
+    "department": "Security",
+    "classification": "confidential",
+    "version": "2024.1"
+  },
+  "status": "indexed"
+}

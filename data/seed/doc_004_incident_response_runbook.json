@@ -1,0 +1,20 @@
+{
+  "index": 4,
+  "tenant_id": "acme",
+  "source": "seed",
+  "uri": "seed://acme/incident_response_runbook.md",
+  "title": "Incident Response Runbook",
+  "mime": "text/markdown",
+  "content_hash": "2f7d715cb25b13de9049c9bf3a61ad59ff055412d7cc0083ba4a98a803fd359b",
+  "acl_principals": [
+    "role:security",
+    "role:oncall",
+    "role:engineering-lead"
+  ],
+  "metadata": {
+    "department": "Security",
+    "classification": "restricted",
+    "version": "2024.1"
+  },
+  "status": "indexed"
+}

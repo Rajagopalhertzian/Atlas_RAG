@@ -1,0 +1,123 @@
+# Base configuration for AtlasRAG
+# All values can be overridden by profile-specific config or environment variables
+
+profile: "dev-local"
+
+# Database
+database_url: "postgresql+asyncpg://atlasrag:atlasrag@localhost:5432/atlasrag"
+
+# Models
+generator:
+  provider: "groq"
+  model: "llama-3.3-70b-versatile"
+  temperature: 0.1
+  max_tokens: 900
+
+router:
+  provider: "groq"
+  model: "llama-3.1-8b-instant"
+  temperature: 0.0
+  max_tokens: 200
+
+judge:
+  provider: "openai"
+  model: "gpt-4o-mini"
+  temperature: 0.0
+  max_tokens: 400
+
+guard:
+  provider: "groq"
+  model: "llama-3.1-8b-instant"
+  temperature: 0.0
+  max_tokens: 100
+
+vision:
+  provider: "openai"
+  model: "gpt-4o-mini"
+
+embedder:
+  provider: "local_st"
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  dim: 384
+
+reranker:
+  provider: "cross_encoder"
+  model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  top_n: 6
+  candidates: 30
+
+fallback_chains:
+  generator: ["groq", "openai", "ollama"]
+
+retrieval:
+  dense_k: 40
+  keyword_k: 40
+  rrf_k: 60
+  min_rerank_score: 0.15
+  parent_context: true
+
+chunking:
+  child_tokens: 300
+  child_overlap: 40
+  parent_max_tokens: 1500
+  table_as_chunk: true
+  contextual_prefix: false
+
+orchestrator:
+  mode: "agentic"
+  max_steps: 8
+  timeout_s: 45
+  max_tokens_per_request: 12000
+
+rails:
+  config_file: "config/rails.yaml"
+
+resilience:
+  llm_timeout_s: 30
+  retries: 3
+  breaker_failure_threshold: 5
+  breaker_reset_s: 30
+
+limits:
+  per_user_rpm: 30
+  per_user_daily_tokens: 200000
+
+cache:
+  semantic_enabled: false
+  semantic_threshold: 0.95
+  semantic_public_only: true
+
+observability:
+  tracer: "otel"
+
+multi_tenancy:
+  enabled: true
+  default_tenant: "default"
+  isolation_mode: "strict"
+  quotas:
+    free:
+      max_documents: 100
+      max_storage_gb: 1
+      max_chunks: 5000
+      max_api_calls_per_minute: 10
+      max_api_calls_per_day: 1000
+    pro:
+      max_documents: 100000
+      max_storage_gb: 100
+      max_chunks: 1000000
+      max_api_calls_per_minute: 300
+      max_api_calls_per_day: 500000
+    enterprise:
+      max_documents: -1
+      max_storage_gb: -1
+      max_chunks: -1
+      max_api_calls_per_minute: 1000
+      max_api_calls_per_day: -1
+
+auth:
+  jwt_secret: "dev-secret-change-in-production"
+  jwt_algorithm: "HS256"
+  jwt_expiry_minutes: 60
+
+localstack_endpoint: "http://localhost:4566"
+aws_region: "us-east-1"

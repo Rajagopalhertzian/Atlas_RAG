@@ -1,0 +1,356 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "atlasrag"
+version = "0.1.0"
+description = "Secure Multimodal Enterprise RAG Platform with Bounded Agentic Layer"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+authors = [
+    {name = "AtlasRAG Team", email = "team@atlasrag.example.com"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    # Core web framework
+    "fastapi>=0.115.0,<0.116.0",
+    "uvicorn[standard]>=0.34.0,<0.35.0",
+    "pydantic>=2.11.0,<2.12.0",
+    "pydantic-settings>=2.9.0,<2.10.0",
+    "pydantic-extra-types>=2.11.0,<2.12.0",
+
+    # Database
+    "sqlalchemy>=2.0.36,<2.1.0",
+    "psycopg[binary,pool]>=3.2.0,<3.3.0",
+    "alembic>=1.14.0,<1.15.0",
+    "pgvector>=0.3.0,<0.4.0",
+
+    # LLM Providers
+    "openai>=1.58.0,<1.59.0",
+    "anthropic>=0.45.0,<0.46.0",
+    "boto3>=1.35.0,<1.36.0",
+    "groq>=0.13.0,<0.14.0",
+    "ollama>=0.4.0,<0.5.0",
+
+    # Embeddings & Reranking (optional - requires torch)
+    # "sentence-transformers>=3.3.0,<3.4.0",
+    "transformers>=4.48.0,<4.50.0",
+
+    # Document Parsing
+    "pymupdf>=1.25.0,<1.26.0",
+    "beautifulsoup4>=4.12.0,<4.13.0",
+    "selectolax>=0.3.0,<0.4.0",
+    "markdown>=3.7.0,<3.8.0",
+    "pillow>=11.0.0,<11.1.0",
+
+    # OCR & Multimodal (optional, for local dev)
+    "pytesseract>=0.3.10,<0.4.0",
+    "whisper>=1.1.10,<1.2.0",
+
+    # Guardrails
+    "presidio-analyzer>=2.2.351,<2.3.0",
+    "presidio-anonymizer>=2.2.351,<2.3.0",
+    "spacy>=3.8.0,<3.9.0",
+
+    # SQL Safety
+    "sqlglot>=26.0.0,<27.0.0",
+
+    # Orchestration
+    "langgraph>=0.2.0,<0.3.0",
+    "langgraph-checkpoint-postgres>=1.0.0,<2.0.0",
+
+    # MCP
+    "mcp>=1.6.0,<1.7.0",
+    "fastmcp>=2.0.0,<3.0.0",
+
+    # Observability
+    "structlog>=25.1.0,<26.0.0",
+    "opentelemetry-api>=1.27.0,<1.28.0",
+    "opentelemetry-sdk>=1.27.0,<1.28.0",
+    "opentelemetry-instrumentation-fastapi>=0.48b0,<0.49.0",
+    "opentelemetry-instrumentation-sqlalchemy>=0.48b0,<0.49.0",
+    "opentelemetry-exporter-otlp>=1.27.0,<1.28.0",
+
+    # Testing & Quality
+    "pytest>=8.3.0,<8.4.0",
+    "pytest-asyncio>=0.24.0,<0.25.0",
+    "pytest-cov>=6.0.0,<6.1.0",
+    "pytest-mock>=3.14.0,<3.15.0",
+    "hypothesis>=6.100.0,<6.101.0",
+    "ruff>=0.8.0,<0.9.0",
+    "mypy>=1.14.0,<1.15.0",
+    "pre-commit>=4.0.0,<4.1.0",
+    "pip-audit>=2.8.0,<2.9.0",
+
+    # Utilities
+    "python-jose[cryptography]>=3.3.0,<3.4.0",
+    "PyJWT>=2.9.0,<3.0.0",
+    "python-multipart>=0.0.12,<0.0.13",
+    "python-dotenv>=1.0.0,<1.1.0",
+    "pyyaml>=6.0.0,<6.1.0",
+    "tenacity>=8.5.0,<8.6.0",
+    "orjson>=3.10.0,<3.11.0",
+    "xxhash>=3.5.0,<3.6.0",
+    "rich>=13.9.0,<14.0.0",
+    "typer>=0.15.0,<0.16.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<8.4.0",
+    "pytest-asyncio>=0.24.0,<0.25.0",
+    "pytest-cov>=6.0.0,<6.1.0",
+    "pytest-mock>=3.14.0,<3.15.0",
+    "hypothesis>=6.100.0,<6.101.0",
+    "ruff>=0.8.0,<0.9.0",
+    "mypy>=1.14.0,<1.15.0",
+    "pre-commit>=4.0.0,<4.1.0",
+    "pip-audit>=2.8.0,<2.9.0",
+    "locust>=2.30.0,<2.31.0",
+    "testcontainers>=4.8.0,<4.9.0",
+]
+aws = [
+    "boto3>=1.35.0,<1.36.0",
+    "aws-cdk-lib>=2.170.0,<2.171.0",
+    "constructs>=10.4.0,<10.5.0",
+]
+eval = [
+    "matplotlib>=3.9.0,<3.10.0",
+    "pandas>=2.2.0,<2.3.0",
+    "scikit-learn>=1.5.0,<1.6.0",
+]
+ml = [
+    "torch>=2.6.0,<2.7.0",
+    "sentence-transformers>=3.3.0,<3.4.0",
+]
+doc = [
+    "python-docx>=1.2.0,<1.3.0",
+    "python-pptx>=1.0.2,<1.1.0",
+    "lxml>=5.3.0,<5.4.0",
+]
+
+[project.scripts]
+atlasrag = "atlasrag.api.main:main"
+mint-dev-token = "scripts.mint_dev_token:main"
+gen-seed-corpus = "scripts.gen_seed_corpus:main"
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.3.0,<8.4.0",
+    "pytest-asyncio>=0.24.0,<0.25.0",
+    "pytest-cov>=6.0.0,<6.1.0",
+    "pytest-mock>=3.14.0,<3.15.0",
+    "hypothesis>=6.100.0,<6.101.0",
+    "ruff>=0.8.0,<0.9.0",
+    "mypy>=1.14.0,<1.15.0",
+    "pre-commit>=4.0.0,<4.1.0",
+    "pip-audit>=2.8.0,<2.9.0",
+    "locust>=2.30.0,<2.31.0",
+    "testcontainers>=4.8.0,<4.9.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "W",   # pycodestyle warnings
+    "C4",  # flake8-comprehensions
+    "C90", # mccabe
+    "ANN", # flake8-annotations
+    "ARG", # flake8-unused-arguments
+    "PTH", # flake8-use-pathlib
+    "RET", # flake8-return
+    "SIM", # flake8-simplify
+    "T20", # flake8-print
+    "TID", # flake8-tidy-imports
+    "TRY", # tryceratops
+]
+ignore = [
+    "ANN101",  # missing self/cls annotation
+    "ANN102",  # missing return annotation
+    "ARG001",  # unused argument
+    "ARG002",  # unused method argument
+    "PTH118",  # os.path instead of pathlib
+    "PTH120",  # os.path instead of pathlib
+    "PTH123",  # os.path instead of pathlib
+    "RET503",  # redundant return
+    "TRY003",  # avoid bare except
+]
+fixable = ["F", "I", "UP", "W", "C4", "C90", "ARG", "PTH", "RET", "SIM", "T20", "TID", "TRY"]
+unfixable = ["E", "ANN"]
+
+[tool.lint.ruff]
+line-length = 100
+target-version = "py312"
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "W",   # pycodestyle warnings
+    "C4",  # flake8-comprehensions
+    "C90", # mccabe
+    "ANN", # flake8-annotations
+    "ARG", # flake8-unused-arguments
+    "PTH", # flake8-use-pathlib
+    "RET", # flake8-return
+    "SIM", # flake8-simplify
+    "T20", # flake8-print
+    "TID", # flake8-tidy-imports
+    "TRY", # tryceratops
+]
+ignore = [
+    "ANN101",  # missing self/cls annotation
+    "ANN102",  # missing return annotation
+    "ARG001",  # unused argument
+    "ARG002",  # unused method argument
+    "PTH118",  # os.path instead of pathlib
+    "PTH120",  # os.path instead of pathlib
+    "PTH123",  # os.path instead of pathlib
+    "RET503",  # redundant return
+    "TRY003",  # avoid bare except
+]
+fixable = ["F", "I", "UP", "W", "C4", "C90", "ARG", "PTH", "RET", "SIM", "T20", "TID", "TRY"]
+unfixable = ["E", "ANN"]
+
+[tool.lint.ruff.per-file-ignores]
+"src/atlasrag/adapters/__init__.py" = ["W292"]
+"src/atlasrag/adapters/fake.py" = ["ANN", "E501", "F401", "UP", "SIM", "TRY", "W292", "RET"]
+"src/atlasrag/api/__init__.py" = ["W292"]
+"src/atlasrag/api/routes/__init__.py" = ["W292"]
+"src/atlasrag/api/routes/health.py" = ["F401", "ANN", "W292"]
+"src/atlasrag/api/routes/tenants.py" = ["I001", "E501", "UP", "ANN", "W292"]
+"src/atlasrag/core/__init__.py" = ["I001", "F811", "W292"]
+"src/atlasrag/core/config.py" = ["I001", "E501", "W292"]
+"src/atlasrag/core/db_models.py" = ["I001", "E501", "E712", "W292"]
+"src/atlasrag/core/errors.py" = ["ANN204", "E501", "W292"]
+"src/atlasrag/core/interfaces.py" = ["I001", "F401", "E501", "UP", "ANN", "F811", "W292"]
+"src/atlasrag/core/models.py" = ["F401", "E501", "UP", "ANN", "W292"]
+"src/atlasrag/core/security.py" = ["F401", "RET", "TRY", "E501", "UP", "W292"]
+
+[tool.ruff.per-file-ignores]
+"src/atlasrag/adapters/__init__.py" = ["W292"]
+"src/atlasrag/adapters/fake.py" = ["ANN", "E501", "F401", "UP", "SIM", "TRY", "W292", "RET"]
+"src/atlasrag/api/__init__.py" = ["W292"]
+"src/atlasrag/api/routes/__init__.py" = ["W292"]
+"src/atlasrag/api/routes/health.py" = ["F401", "ANN", "W292"]
+"src/atlasrag/api/routes/tenants.py" = ["I001", "E501", "UP", "ANN", "W292"]
+"src/atlasrag/core/__init__.py" = ["I001", "F811", "W292"]
+"src/atlasrag/core/config.py" = ["I001", "E501", "W292"]
+"src/atlasrag/core/db_models.py" = ["I001", "E501", "E712", "W292"]
+"src/atlasrag/core/errors.py" = ["ANN204", "E501", "W292"]
+"src/atlasrag/core/interfaces.py" = ["I001", "F401", "E501", "UP", "ANN", "F811", "W292"]
+"src/atlasrag/core/models.py" = ["F401", "E501", "UP", "ANN", "W292"]
+"src/atlasrag/core/security.py" = ["F401", "RET", "TRY", "E501", "UP", "W292"]
+
+"migrations/*" = ["E501", "I001", "F401"]
+"tests/*" = ["ANN", "ARG", "RET", "T20", "E501"]
+"scripts/gen_seed_corpus.py" = ["E501", "T201", "ANN201"]
+"scripts/mint_dev_token.py" = ["E501", "T201", "ANN201", "F841"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = true
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+strict_optional = true
+show_error_codes = true
+pretty = true
+strict = true
+namespace_packages = true
+explicit_package_bases = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+strict = false
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+module = "atlasrag.api.routes.*"
+disable_error_code = ["no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = "atlasrag.api.main"
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = "atlasrag.adapters.fake"
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = "atlasrag.core"
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = "atlasrag.core.config"
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = "atlasrag.core.db_models"
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = "atlasrag.core.interfaces"
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = "atlasrag.core.models"
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = "atlasrag.core.security"
+ignore_errors = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --strict-markers"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "adversarial: marks tests as adversarial/security tests",
+    "load: marks tests as load tests",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*", "src/atlasrag/api/main.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/atlasrag"]

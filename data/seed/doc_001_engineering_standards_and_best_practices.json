@@ -1,0 +1,19 @@
+{
+  "index": 1,
+  "tenant_id": "acme",
+  "source": "seed",
+  "uri": "seed://acme/engineering_standards.md",
+  "title": "Engineering Standards and Best Practices",
+  "mime": "text/markdown",
+  "content_hash": "c345d70c66571ca2b977df36a8fa351dcdf858e48f3c411fe8b46a9f25e3d95f",
+  "acl_principals": [
+    "public",
+    "role:engineer",
+    "role:tech-lead"
+  ],
+  "metadata": {
+    "department": "Engineering",
+    "version": "2024.2"
+  },
+  "status": "indexed"
+}

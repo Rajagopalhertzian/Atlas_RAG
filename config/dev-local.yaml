@@ -1,0 +1,53 @@
+# Development local configuration
+# Overrides base.yaml for local development
+
+# Use local fake adapters for CI/testing
+generator:
+  provider: "fake"
+  model: "fake"
+  temperature: 0.0
+  max_tokens: 900
+
+router:
+  provider: "fake"
+  model: "fake"
+  temperature: 0.0
+  max_tokens: 200
+
+judge:
+  provider: "fake"
+  model: "fake"
+  temperature: 0.0
+  max_tokens: 400
+
+guard:
+  provider: "fake"
+  model: "fake"
+  temperature: 0.0
+  max_tokens: 100
+
+vision:
+  provider: "fake"
+  model: "fake"
+
+embedder:
+  provider: "fake"
+  model: "fake"
+  dim: 384
+
+reranker:
+  provider: "none"
+  model: "none"
+  top_n: 6
+  candidates: 30
+
+# Disable semantic cache in local dev
+cache:
+  semantic_enabled: false
+
+# Use local OTel or none
+observability:
+  tracer: "none"
+
+# LocalStack endpoint
+localstack_endpoint: "http://localhost:4566"

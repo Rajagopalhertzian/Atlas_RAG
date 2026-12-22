@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # PostgreSQL 16 with pgvector
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: atlasrag-postgres
+    environment:
+      POSTGRES_USER: atlasrag
+      POSTGRES_PASSWORD: atlasrag
+      POSTGRES_DB: atlasrag
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d/migrations:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlasrag -d atlasrag"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 512M
+    networks:
+      - atlasrag-network
+
+  # LocalStack for AWS services (S3, SQS, Step Functions, Lambda, DynamoDB)
+  localstack:
+    image: localstack/localstack:3.7
+    container_name: atlasrag-localstack
+    environment:
+      SERVICES: s3,sqs,stepfunctions,lambda,dynamodb,iam,sts
+      DEBUG: "0"
+      LOCALSTACK_API_KEY: ""
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    ports:
+      - "4566:4566"          # LocalStack edge port
+      - "4510-4559:4510-4559" # Lambda ports
+    volumes:
+      - localstack_data:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./infra/localstack/init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 512M
+    networks:
+      - atlasrag-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  localstack_data:
+
+networks:
+  atlasrag-network:
+    driver: bridge

@@ -1,0 +1,20 @@
+{
+  "index": 8,
+  "tenant_id": "acme",
+  "source": "seed",
+  "uri": "seed://acme/database_schema.md",
+  "title": "Database Schema Reference",
+  "mime": "text/markdown",
+  "content_hash": "fe3576331c20c927977c54c6387fb33316dd6c75ba7e3bfe6c6836d87483d6f5",
+  "acl_principals": [
+    "role:engineer",
+    "role:platform",
+    "role:dba"
+  ],
+  "metadata": {
+    "department": "Engineering",
+    "component": "database",
+    "version": "2024.1"
+  },
+  "status": "indexed"
+}

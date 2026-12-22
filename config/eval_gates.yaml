@@ -1,0 +1,32 @@
+# Evaluation gates (M2 CI gate).
+#
+# A run passes when every threshold below is met. Thresholds are expressed as
+# mean metrics across the golden set. Per-k metrics use a dict keyed by cutoff.
+
+profile: "dev-local"
+
+thresholds:
+  # --- Retrieval quality (mean across golden set) ---
+  mean_recall_at_k:
+    1: 0.40
+    3: 0.60
+    5: 0.75
+  mean_precision_at_k:
+    1: 0.50
+    3: 0.40
+    5: 0.35
+  mean_hit_rate_at_k:
+    1: 0.60
+    3: 0.80
+    5: 0.85
+  mean_ndcg_at_k:
+    1: 0.60
+    3: 0.75
+    5: 0.80
+  mean_mrr: 0.55
+
+  # --- Judge / generation quality ---
+  pass_rate: 0.70
+  citation_validity_rate: 0.85
+  max_refusal_rate: 0.30
+  max_error_rate: 0.05

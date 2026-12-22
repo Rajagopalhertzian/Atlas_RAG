@@ -1,0 +1,20 @@
+{
+  "index": 5,
+  "tenant_id": "acme",
+  "source": "seed",
+  "uri": "seed://acme/product_roadmap_q1.md",
+  "title": "Product Roadmap Q1 2024",
+  "mime": "text/markdown",
+  "content_hash": "9764ec95fe860dd6917a89de43a4d79d3d13f3e7045c5d6603ff00a7d83547eb",
+  "acl_principals": [
+    "role:product",
+    "role:engineering-lead",
+    "role:exec"
+  ],
+  "metadata": {
+    "department": "Product",
+    "classification": "confidential",
+    "quarter": "Q1-2024"
+  },
+  "status": "indexed"
+}
