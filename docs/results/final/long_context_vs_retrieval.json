@@ -1,0 +1,24 @@
+{
+  "experiment": "long_context_vs_retrieval",
+  "winner": "retrieval",
+  "adopt": false,
+  "reason": "Retrieval remains preferred: 78.00% accuracy at $0.0040/query vs 85.00% at $0.0800/query",
+  "results": [
+    {
+      "variant": "retrieval",
+      "metric": "cost_per_query_usd",
+      "value": 0.004,
+      "details": {
+        "accuracy": 0.78
+      }
+    },
+    {
+      "variant": "long_context",
+      "metric": "cost_per_query_usd",
+      "value": 0.08,
+      "details": {
+        "accuracy": 0.85
+      }
+    }
+  ]
+}

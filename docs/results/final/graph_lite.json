@@ -1,0 +1,24 @@
+{
+  "experiment": "graph_lite",
+  "winner": "graph_lite",
+  "adopt": true,
+  "reason": "Graph-lite improved accuracy (75.00% -> 82.00%) with acceptable latency (300ms -> 350ms)",
+  "results": [
+    {
+      "variant": "deterministic",
+      "metric": "p95_latency_ms",
+      "value": 300.0,
+      "details": {
+        "accuracy": 0.75
+      }
+    },
+    {
+      "variant": "graph_lite",
+      "metric": "p95_latency_ms",
+      "value": 350.0,
+      "details": {
+        "accuracy": 0.82
+      }
+    }
+  ]
+}

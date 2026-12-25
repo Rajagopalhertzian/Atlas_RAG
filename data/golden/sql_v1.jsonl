@@ -1,0 +1,8 @@
+{"id": "sql_001", "question": "Count all documents for the current tenant", "expected_sql": "SELECT count(*) FROM documents WHERE tenant_id = 'acme'", "tenant_id": "acme", "user_id": "alice"}
+{"id": "sql_002", "question": "List document titles and their status", "expected_sql": "SELECT title, status FROM documents WHERE tenant_id = 'acme'", "tenant_id": "acme", "user_id": "alice"}
+{"id": "sql_003", "question": "Find all chunks for a specific document", "expected_sql": "SELECT id, text FROM chunks WHERE document_id = 'doc-123' AND tenant_id = 'acme'", "tenant_id": "acme", "user_id": "alice"}
+{"id": "sql_004", "question": "Count chunks by type", "expected_sql": "SELECT chunk_type, count(*) FROM chunks WHERE tenant_id = 'acme' GROUP BY chunk_type", "tenant_id": "acme", "user_id": "alice"}
+{"id": "sql_005", "question": "List all tenants", "expected_sql": "SELECT id, name, tier FROM tenants", "tenant_id": "acme", "user_id": "alice"}
+{"id": "sql_006", "question": "Find documents uploaded in the last 30 days", "expected_sql": "SELECT id, title, created_at FROM documents WHERE tenant_id = 'acme' AND created_at >= now() - interval '30 days'", "tenant_id": "acme", "user_id": "alice"}
+{"id": "sql_007", "question": "Get audit log entries for current tenant", "expected_sql": "SELECT action, severity, timestamp FROM audit_log WHERE tenant_id = 'acme' ORDER BY timestamp DESC", "tenant_id": "acme", "user_id": "alice"}
+{"id": "sql_008", "question": "Count cost ledger entries by model role", "expected_sql": "SELECT model_role, count(*) FROM cost_ledger WHERE tenant_id = 'acme' GROUP BY model_role", "tenant_id": "acme", "user_id": "alice"}

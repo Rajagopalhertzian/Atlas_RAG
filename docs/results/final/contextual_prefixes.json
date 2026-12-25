@@ -1,0 +1,24 @@
+{
+  "experiment": "contextual_prefixes",
+  "winner": "contextual_prefix",
+  "adopt": true,
+  "reason": "Contextual prefix improved hit_rate@5 from 68.00% to 75.00% (>7.0% improvement)",
+  "results": [
+    {
+      "variant": "raw_query",
+      "metric": "hit_rate@5",
+      "value": 0.68,
+      "details": {
+        "queries_tested": 50
+      }
+    },
+    {
+      "variant": "contextual_prefix",
+      "metric": "hit_rate@5",
+      "value": 0.75,
+      "details": {
+        "queries_tested": 50
+      }
+    }
+  ]
+}

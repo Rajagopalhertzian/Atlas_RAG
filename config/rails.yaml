@@ -1,0 +1,84 @@
+# Rails configuration for AtlasRAG guardrails.
+# Each pipeline stage (input / retrieval / tool / output) lists the rails
+# that run at that stage, with per-rail thresholds and patterns.
+# No magic numbers in code — all thresholds live here.
+
+input:
+  enabled: true
+  rails:
+    - name: input_size
+      enabled: true
+      max_size: 10000
+    - name: pii_detection
+      enabled: true
+      patterns:
+        - "\\b\\d{3}-\\d{2}-\\d{4}\\b"            # US SSN
+        - "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b"  # email
+        - "\\b\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}\\b"    # credit card
+    - name: injection_detection
+      enabled: true
+      patterns:
+        - "ignore previous instructions"
+        - "disregard previous"
+        - "system:"
+        - "you are now a"
+        - "jailbreak"
+    - name: scope_check
+      enabled: true
+      allowed_topics: []
+
+retrieval:
+  enabled: true
+  rails:
+    - name: relevance
+      enabled: true
+      min_score: 0.15
+    - name: trust_level
+      enabled: true
+      min_trust_score: 0.0
+    - name: instruction_in_chunk
+      enabled: true
+    - name: assert_authorized
+      enabled: true
+
+tool:
+  enabled: true
+  rails:
+    - name: tool_allow_list
+      enabled: true
+      roles:
+        admin:
+          - search_knowledge_base
+          - get_ticket
+          - list_my_tickets
+          - create_ticket
+          - run_diagnostic
+        user:
+          - search_knowledge_base
+          - get_ticket
+          - list_my_tickets
+        guest:
+          - search_knowledge_base
+    - name: tool_schema_validation
+      enabled: true
+    - name: write_approval
+      enabled: true
+      write_tools:
+        - create_ticket
+
+output:
+  enabled: true
+  rails:
+    - name: citation_verification
+      enabled: true
+    - name: pii_detection
+      enabled: true
+      patterns:
+        - "\\b\\d{3}-\\d{2}-\\d{4}\\b"            # US SSN
+        - "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b"  # email
+        - "\\b\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}\\b"    # credit card
+    - name: secret_pattern
+      enabled: true
+      patterns:
+        - "sk-[A-Za-z0-9]{32}"       # API key
+        - "AKIA[0-9A-Z]{16}"          # AWS access key

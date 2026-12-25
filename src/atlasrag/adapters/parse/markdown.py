@@ -2,10 +2,14 @@
 
 Parses Markdown into ParsedBlock blocks: headings, paragraphs, code blocks,
 and tables. Preserves section paths from heading hierarchy.
+
+Tables can be output in Markdown format (default) or JSON format via
+``table_to_json()``.
 """
 
 from __future__ import annotations
 
+import json
 import re
 from typing import Any
 
@@ -16,8 +20,9 @@ from atlasrag.core.models import ParsedBlock, ParsedDocument
 class MarkdownParser(DocumentParser):
     """Parse Markdown documents into structured blocks."""
 
-    def __init__(self) -> None:
+    def __init__(self, table_output_format: str = "markdown") -> None:
         self._supported_mimes = ["text/markdown", "text/x-markdown", "text/plain"]
+        self._table_output_format = table_output_format
 
     @property
     def supported_mimes(self) -> list[str]:
@@ -118,15 +123,62 @@ class MarkdownParser(DocumentParser):
         while i < len(lines) and lines[i].strip().startswith("|"):
             table_lines.append(lines[i])
             i += 1
+
+        md_text = "\n".join(table_lines)
+        metadata: dict[str, Any] = {"section_path": " > ".join(current_section)}
+
+        if self._table_output_format == "json":
+            json_table = self.table_to_json(md_text)
+            metadata["table_json"] = json_table
+            # Text is the JSON representation
+            text = json.dumps(json_table, indent=2)
+        else:
+            text = md_text
+
         return (
             ParsedBlock(
                 type="table",
-                text="\n".join(table_lines),
+                text=text,
                 confidence=0.95,
-                metadata={"section_path": " > ".join(current_section)},
+                metadata=metadata,
             ),
             i,
         )
+
+    @staticmethod
+    def table_to_json(markdown_table: str) -> list[dict[str, str]]:
+        """Convert a Markdown table string to a list of row dicts.
+
+        Args:
+            markdown_table: A Markdown table as a multi-line string, e.g.:
+
+                | Name | Age |
+                | ---- | --- |
+                | Alice | 30 |
+                | Bob | 25 |
+
+        Returns:
+            A list of dictionaries, one per data row, keyed by header names.
+            Returns an empty list if the table cannot be parsed.
+        """
+        lines = [
+            ln.strip() for ln in markdown_table.strip().split("\n") if ln.strip()
+        ]
+        if len(lines) < 2:
+            return []
+
+        # Parse header
+        header_line = lines[0]
+        headers = [h.strip() for h in header_line.strip("|").split("|")]
+
+        # Skip separator line (lines[1] contains dashes)
+        rows: list[dict[str, str]] = []
+        for line in lines[2:]:
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if len(cells) == len(headers):
+                rows.append(dict(zip(headers, cells)))
+
+        return rows
 
     def _parse_paragraph_block(
         self, lines: list[str], i: int, current_section: list[str]

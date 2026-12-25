@@ -1,0 +1,86 @@
+{
+  "experiment": "rewrite_rerank_sweep",
+  "winner": "rw=True,rr=True,k=10",
+  "adopt": true,
+  "reason": "Best config: rw=True,rr=True,k=10 \u2014 hit_rate@5=86.00%, p95_latency=800ms",
+  "results": [
+    {
+      "variant": "rw=False,rr=False,k=5",
+      "metric": "hit_rate@5",
+      "value": 0.65,
+      "details": {
+        "p95_latency_ms": 250.0,
+        "config": {
+          "rewrite": false,
+          "rerank": false,
+          "k": 5
+        }
+      }
+    },
+    {
+      "variant": "rw=True,rr=False,k=5",
+      "metric": "hit_rate@5",
+      "value": 0.73,
+      "details": {
+        "p95_latency_ms": 400.0,
+        "config": {
+          "rewrite": true,
+          "rerank": false,
+          "k": 5
+        }
+      }
+    },
+    {
+      "variant": "rw=False,rr=True,k=5",
+      "metric": "hit_rate@5",
+      "value": 0.75,
+      "details": {
+        "p95_latency_ms": 550.0,
+        "config": {
+          "rewrite": false,
+          "rerank": true,
+          "k": 5
+        }
+      }
+    },
+    {
+      "variant": "rw=True,rr=True,k=5",
+      "metric": "hit_rate@5",
+      "value": 0.83,
+      "details": {
+        "p95_latency_ms": 700.0,
+        "config": {
+          "rewrite": true,
+          "rerank": true,
+          "k": 5
+        }
+      }
+    },
+    {
+      "variant": "rw=True,rr=True,k=10",
+      "metric": "hit_rate@5",
+      "value": 0.86,
+      "details": {
+        "p95_latency_ms": 800.0,
+        "config": {
+          "rewrite": true,
+          "rerank": true,
+          "k": 10
+        }
+      }
+    },
+    {
+      "variant": "rw=True,rr=True,k=20",
+      "metric": "hit_rate@5",
+      "value": 0.86,
+      "details": {
+        "p95_latency_ms": 800.0,
+        "config": {
+          "rewrite": true,
+          "rerank": true,
+          "k": 20
+        }
+      }
+    }
+  ]
+}

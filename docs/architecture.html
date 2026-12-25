@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AtlasRAG Architecture</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 20px; background: #f8fafc; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { color: #1e293b; margin-bottom: 8px; }
+  .subtitle { color: #64748b; margin-bottom: 24px; }
+  .diagram { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+  .layer { margin-bottom: 24px; }
+  .layer-title { font-size: 14px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 2px solid #e2e8f0; }
+  .boxes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #334155; min-width: 160px; text-align: center; }
+  .box.h { background: #dbeafe; border-color: #3b82f6; color: #1e40af; }
+  .box.m { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  .box.s { background: #d1fae5; border-color: #10b981; color: #065f46; }
+  .box.g { background: #f3e8ff; border-color: #8b5cf6; color: #6b21a8; }
+  .arrow { margin: 0 6px; color: #64748b; font-size: 18px; }
+  .tenant { border: 2px dashed #94a3b8; border-radius: 8px; padding: 16px; margin-bottom: 16px; background: #f8fafc; }
+  .tenant-title { font-weight: 700; color: #475569; margin-bottom: 8px; }
+  .footer { margin-top: 24px; color: #64748b; font-size: 13px; }
+  .badge { display: inline-block; background: #e2e8f0; color: #475569; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>AtlasRAG Architecture</h1>
+  <div class="subtitle">Permission-aware multimodal enterprise RAG with hybrid retrieval, layered guardrails, and bounded agentic routing</div>
+
+  <div class="diagram">
+    <!-- Client -->
+    <div class="layer">
+      <div class="layer-title">Client</div>
+      <div class="boxes">
+        <div class="box">Web / Mobile App</div>
+        <div class="box">CLI / SDK</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓ HTTPS / JWT</div>
+
+    <!-- API Gateway -->
+    <div class="layer">
+      <div class="layer-title">API Layer (FastAPI)</div>
+      <div class="boxes">
+        <div class="box">GET /healthz</div>
+        <div class="box">POST /v1/documents</div>
+        <div class="box">GET /v1/documents</div>
+        <div class="box">DELETE /v1/documents</div>
+        <div class="box">POST /v1/chat (SSE)</div>
+        <div class="box">GET /v1/tenants</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓ AccessContext (tenant_id)</div>
+
+    <!-- Guardrails Input -->
+    <div class="tenant">
+      <div class="tenant-title">Tenant Context (isolated per request)</div>
+      <div class="layer">
+        <div class="layer-title">Input Guardrails</div>
+        <div class="boxes">
+          <div class="box g">InputSizeRail</div>
+          <div class="box g">PiiDetectionRail</div>
+          <div class="box g">InjectionDetectionRail</div>
+          <div class="box g">ScopeRail</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- LangGraph Router -->
+    <div class="layer">
+      <div class="layer-title">LangGraph Router (bounded budgets)</div>
+      <div class="boxes">
+        <div class="box h">guard_in → classify</div>
+        <div class="box h">doc_qa → retrieval</div>
+        <div class="box h">sql → SQL validator</div>
+        <div class="box h">ticket_read/write (MCP)</div>
+        <div class="box h">clarify / out_of_scope</div>
+        <div class="box h">generate → guard_out → respond</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓ tenant_id in SQL WHERE</div>
+
+    <!-- Retrieval -->
+    <div class="layer">
+      <div class="layer-title">Hybrid Retrieval (pgvector + Postgres FTS)</div>
+      <div class="boxes">
+        <div class="box m">Dense Search (vector)</div>
+        <div class="arrow">↔</div>
+        <div class="box m">Keyword Search (FTS)</div>
+        <div class="arrow">↓</div>
+        <div class="box m">RRF Fusion</div>
+        <div class="arrow">↓</div>
+        <div class="box m">Cross-Encoder Rerank</div>
+        <div class="arrow">↓</div>
+        <div class="box m">ACL Re-Check (tenant_id)</div>
+        <div class="arrow">↓</div>
+        <div class="box m">Context Assembly (citations)</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓ grounded prompt</div>
+
+    <!-- Generation -->
+    <div class="layer">
+      <div class="layer-title">Grounded Generation + Output Guardrails</div>
+      <div class="boxes">
+        <div class="box s">Model Gateway (Groq / OpenAI / Anthropic / Ollama)</div>
+        <div class="box s">CitationVerificationRail</div>
+        <div class="box s">PiiRedactionRail</div>
+        <div class="box s">SecretPatternRail</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓ SSE stream</div>
+
+    <!-- Response -->
+    <div class="layer">
+      <div class="layer-title">Response</div>
+      <div class="boxes">
+        <div class="box">Answer with citations</div>
+        <div class="box">Cost ledger entry</div>
+        <div class="box">Audit log (tenant-scoped)</div>
+        <div class="box">Trace span (OpenTelemetry)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><strong>Multi-tenancy:</strong> tenant_id enforced at every layer — JWT → AccessContext → SQL WHERE clause → post-rerank re-check → output filter → cache key namespacing → audit log.</p>
+    <p><strong>Budgets:</strong> Step, time, and token budgets enforced by LangGraph router. Write actions require human approval + idempotency keys.</p>
+    <p><strong>Observability:</strong> Every request traced; every LLM call logged to cost ledger; audit log captures all cross-tenant access attempts.</p>
+  </div>
+</div>
+</body>
+</html>

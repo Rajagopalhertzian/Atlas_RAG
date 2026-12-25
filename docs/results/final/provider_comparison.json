@@ -1,0 +1,48 @@
+{
+  "experiment": "provider_comparison",
+  "winner": "ollama",
+  "adopt": true,
+  "reason": "ollama offers best quality-per-dollar (650.00 quality points per $1k tokens)",
+  "results": [
+    {
+      "variant": "groq",
+      "metric": "quality_per_dollar",
+      "value": 15.6,
+      "details": {
+        "quality": 0.78,
+        "cost_per_1k_tokens_usd": 0.05,
+        "avg_latency_ms": 400
+      }
+    },
+    {
+      "variant": "openai",
+      "metric": "quality_per_dollar",
+      "value": 5.666666666666667,
+      "details": {
+        "quality": 0.85,
+        "cost_per_1k_tokens_usd": 0.15,
+        "avg_latency_ms": 800
+      }
+    },
+    {
+      "variant": "anthropic",
+      "metric": "quality_per_dollar",
+      "value": 10.375,
+      "details": {
+        "quality": 0.83,
+        "cost_per_1k_tokens_usd": 0.08,
+        "avg_latency_ms": 700
+      }
+    },
+    {
+      "variant": "ollama",
+      "metric": "quality_per_dollar",
+      "value": 650.0,
+      "details": {
+        "quality": 0.65,
+        "cost_per_1k_tokens_usd": 0.0,
+        "avg_latency_ms": 1200
+      }
+    }
+  ]
+}

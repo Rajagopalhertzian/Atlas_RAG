@@ -76,6 +76,8 @@ class ParsedBlock(BaseModel):
     text: str
     page: Optional[int] = None
     bbox: Optional[list[float]] = None
+    t_start: Optional[float] = None
+    t_end: Optional[float] = None
     confidence: float = 1.0
     metadata: dict[str, Any] = Field(default_factory=dict)
 

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AtlasRAG API Reference</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 24px; background: #f8fafc; color: #1e293b; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 28px; margin-bottom: 8px; }
+  h2 { font-size: 20px; margin-top: 32px; margin-bottom: 16px; color: #1e40af; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+  h3 { font-size: 16px; margin-top: 24px; margin-bottom: 8px; color: #334155; }
+  .subtitle { color: #64748b; margin-bottom: 24px; }
+  .endpoint { background: white; border-radius: 8px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid #3b82f6; }
+  .method { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; color: white; margin-right: 10px; }
+  .get { background: #10b981; }
+  .post { background: #3b82f6; }
+  .put { background: #f59e0b; }
+  .delete { background: #ef4444; }
+  .patch { background: #8b5cf6; }
+  .path { font-family: 'Monaco', 'Consolas', monospace; font-size: 14px; font-weight: 600; color: #1e293b; }
+  .desc { margin-top: 6px; color: #475569; line-height: 1.5; }
+  .auth { display: inline-block; background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-top: 8px; }
+  .noauth { display: inline-block; background: #e2e8f0; color: #475569; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-top: 8px; }
+  .code { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; font-family: 'Monaco', 'Consolas', monospace; font-size: 12px; overflow-x: auto; margin-top: 10px; }
+  .param { margin-top: 10px; font-size: 13px; color: #475569; }
+  .param b { color: #1e293b; }
+  .footer { margin-top: 40px; color: #64748b; font-size: 12px; border-top: 1px solid #e2e8f0; padding-top: 16px; }
+  .auth-note { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; padding: 12px; margin-bottom: 24px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>AtlasRAG API Reference</h1>
+  <div class="subtitle">Permission-aware multimodal enterprise RAG platform API — v0.1.0</div>
+
+  <div class="auth-note">
+    <strong>Authentication:</strong> All endpoints require a Bearer JWT token in the <code>Authorization</code> header unless marked <span class="noauth">NO AUTH</span>. The token must include <code>tenant_id</code> claims for multi-tenant isolation.
+  </div>
+
+  <h2>Health</h2>
+
+  <div class="endpoint">
+    <span class="method get">GET</span><span class="path">/v1/healthz</span>
+    <span class="noauth">NO AUTH</span>
+    <div class="desc">Liveness probe — returns healthy if the application is running.</div>
+  </div>
+
+  <div class="endpoint">
+    <span class="method get">GET</span><span class="path">/v1/readyz</span>
+    <span class="noauth">NO AUTH</span>
+    <div class="desc">Readiness probe — checks database, cache, and LocalStack dependencies.</div>
+  </div>
+
+  <h2>Documents</h2>
+
+  <div class="endpoint">
+    <span class="method post">POST</span><span class="path">/v1/documents</span>
+    <span class="auth">AUTH REQUIRED</span>
+    <div class="desc">Upload a document for ingestion and indexing. The document is parsed, chunked, embedded, and stored with tenant-scoped ACLs.</div>
+    <div class="param"><b>Body (multipart/form-data):</b></div>
+    <div class="code">file: UploadFile (required)<br>acl_principals: JSON array string (default "[]")<br>Authorization: Bearer &lt;JWT&gt;</div>
+    <div class="param"><b>Response (201):</b> DocumentResponse { id, tenant_id, title, mime, status, version, created_at }</div>
+  </div>
+
+  <div class="endpoint">
+    <span class="method get">GET</span><span class="path">/v1/documents</span>
+    <span class="auth">AUTH REQUIRED</span>
+    <div class="desc">List documents for the current tenant with optional status filtering.</div>
+    <div class="param"><b>Query:</b> limit (int, default 100), offset (int, default 0), status_filter (DocumentStatus)</div>
+    <div class="param"><b>Response (200):</b> List[DocumentResponse]</div>
+  </div>
+
+  <div class="endpoint">
+    <span class="method get">GET</span><span class="path">/v1/documents/{document_id}</span>
+    <span class="auth">AUTH REQUIRED</span>
+    <div class="desc">Get a specific document by ID. ACL check ensures the document belongs to the requesting tenant.</div>
+    <div class="param"><b>Path:</b> document_id (UUID)</div>
+    <div class="param"><b>Response (200):</b> DocumentResponse</div>
+    <div class="param"><b>Response (404):</b> Document not found or not authorized</div>
+  </div>
+
+  <div class="endpoint">
+    <span class="method delete">DELETE</span><span class="path">/v1/documents/{document_id}</span>
+    <span class="auth">AUTH REQUIRED</span>
+    <div class="desc">Soft delete a document and tombstone its chunks. Requires tenant ownership.</div>
+    <div class="param"><b>Path:</b> document_id (UUID)</div>
+    <div class="param"><b>Response (204):</b> No content</div>
+  </div>
+
+  <h2>Chat</h2>
+
+  <div class="endpoint">
+    <span class="method post">POST</span><span class="path">/v1/chat</span>
+    <span class="auth">AUTH REQUIRED</span>
+    <div class="desc">Send a chat message and get a grounded response with citations. Runs the full retrieval pipeline: query rewrite → dense + keyword search → RRF fusion → cross-encoder rerank → ACL re-check → context assembly → grounded generation → output guardrails.</div>
+    <div class="code">POST /v1/chat<br>Headers: Authorization: Bearer &lt;JWT&gt;<br>Body: { "message": "string", "session_id": "uuid (optional)" }</div>
+    <div class="param"><b>Response (200):</b> ChatResponse { answer, citations[], trace_id, session_id }</div>
+  </div>
+
+  <div class="endpoint">
+    <span class="method post">POST</span><span class="path">/v1/chat/stream</span>
+    <span class="auth">AUTH REQUIRED</span>
+    <div class="desc">Stream a chat response as Server-Sent Events (SSE). Same pipeline as /v1/chat but streams tokens incrementally.</div>
+    <div class="code">POST /v1/chat/stream<br>Headers: Authorization: Bearer &lt;JWT&gt;, Accept: text/event-stream<br>Body: { "message": "string", "session_id": "uuid (optional)" }</div>
+    <div class="param"><b>Response:</b> text/event-stream with data: { type: "token" | "citations" | "done", ... }</div>
+  </div>
+
+  <div class="endpoint">
+    <span class="method post">POST</span><span class="path">/v1/chat/sessions</span>
+    <span class="auth">AUTH REQUIRED</span>
+    <div class="desc">Create a new chat session.</div>
+    <div class="param"><b>Response (201):</b> { session_id: "uuid" }</div>
+  </div>
+
+  <div class="endpoint">
+    <span class="method get">GET</span><span class="path">/v1/chat/sessions/{session_id}</span>
+    <span class="auth">AUTH REQUIRED</span>
+    <div class="desc">Get session history (not yet implemented — returns 404).</div>
+  </div>
+
+  <div class="endpoint">
+    <span class="method delete">DELETE</span><span class="path">/v1/chat/sessions/{session_id}</span>
+    <span class="auth">AUTH REQUIRED</span>
+    <div class="desc">Delete a chat session.</div>
+  </div>
+
+  <h2>Tenants</h2>
+
+  <div class="endpoint">
+    <span class="method post">POST</span><span class="path">/v1/tenants</span>
+    <span class="auth">AUTH REQUIRED (admin)</span>
+    <div class="desc">Create a new tenant. Admin only. Not yet implemented (returns 501).</div>
+  </div>
+
+  <div class="endpoint">
+    <span class="method get">GET</span><span class="path">/v1/tenants</span>
+    <span class="auth">AUTH REQUIRED (admin)</span>
+    <div class="desc">List all tenants. Admin only. Not yet implemented (returns 501).</div>
+  </div>
+
+  <div class="endpoint">
+    <span class="method get">GET</span><span class="path">/v1/tenants/{tenant_id}</span>
+    <span class="auth">AUTH REQUIRED</span>
+    <div class="desc">Get tenant by ID. Not yet implemented (returns 501).</div>
+  </div>
+
+  <div class="endpoint">
+    <span class="method patch">PATCH</span><span class="path">/v1/tenants/{tenant_id}</span>
+    <span class="auth">AUTH REQUIRED (admin)</span>
+    <div class="desc">Update tenant configuration. Admin only. Not yet implemented (returns 501).</div>
+  </div>
+
+  <div class="endpoint">
+    <span class="method delete">DELETE</span><span class="path">/v1/tenants/{tenant_id}</span>
+    <span class="auth">AUTH REQUIRED (admin)</span>
+    <div class="desc">Delete a tenant (soft delete by default, hard delete with <code>?hard=true</code>). Not yet implemented (returns 501).</div>
+  </div>
+
+  <div class="endpoint">
+    <span class="method get">GET</span><span class="path">/v1/tenants/{tenant_id}/quotas</span>
+    <span class="auth">AUTH REQUIRED</span>
+    <div class="desc">Get current quota usage for a tenant. Not yet implemented (returns 501).</div>
+  </div>
+
+  <h2>Error Responses</h2>
+  <div class="code">
+    { "error": "VALIDATION_ERROR", "message": "...", "details": {} }<br>
+    { "error": "AUTHENTICATION_ERROR", "message": "...", "details": {} }<br>
+    { "error": "AUTHORIZATION_ERROR", "message": "...", "details": {} }<br>
+    { "error": "NOT_FOUND", "message": "...", "details": {} }<br>
+    { "error": "QUOTA_EXCEEDED", "message": "...", "details": { "quota_type": "...", "limit": 0, "current": 0 } }<br>
+    { "error": "RATE_LIMIT_ERROR", "message": "...", "details": {} }<br>
+    { "error": "BUDGET_EXHAUSTED", "message": "...", "details": {} }<br>
+    { "error": "APPROVAL_REQUIRED", "message": "...", "details": {} }<br>
+    { "error": "IDEMPOTENCY_CONFLICT", "message": "...", "details": {} }<br>
+    { "error": "CIRCUIT_BREAKER_OPEN", "message": "...", "details": {} }<br>
+    { "error": "TIMEOUT_ERROR", "message": "...", "details": {} }<br>
+    { "error": "INTERNAL_ERROR", "message": "An unexpected error occurred" }
+  </div>
+
+  <div class="footer">
+    <p><strong>Base URL:</strong> <code>http://localhost:8000</code> (dev)</p>
+    <p><strong>Authentication:</strong> <code>Authorization: Bearer &lt;JWT&gt;</code> — mint a dev token with <code>make dev-token USER=alice</code></p>
+    <p><strong>Multi-tenancy:</strong> All data operations are scoped by <code>tenant_id</code> extracted from the JWT. Zero cross-tenant leakage is enforced at SQL, rerank, and output layers.</p>
+    <p><strong>OpenAPI docs:</strong> Available at <code>/docs</code> and <code>/redoc</code> in dev-local profile only.</p>
+  </div>
+</div>
+</body>
+</html>

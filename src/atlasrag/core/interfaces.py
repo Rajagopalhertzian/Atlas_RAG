@@ -27,7 +27,6 @@ from atlasrag.core.models import (
     Rail,
     RailContext,
     RailResult,
-    SqlExecutor,
     SqlResult,
     Tenant,
     TenantQuota,
